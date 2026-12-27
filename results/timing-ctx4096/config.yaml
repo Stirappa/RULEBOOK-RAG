@@ -1,0 +1,27 @@
+seed: 42
+corpus_config: configs/corpus.yaml
+chunks_path: data/processed/chunks.jsonl
+index_dir: data/index
+chunking:
+  max_chars: 1800
+  detect_tables: true
+embedding:
+  model: intfloat/multilingual-e5-small
+  device: cpu
+reranker:
+  model: BAAI/bge-reranker-base
+  device: cpu
+retrieval:
+  top_k: 5
+  candidates_k: 20
+  rerank_top_n: 20
+  rrf_k: 60
+  rerank_weight: 1.0
+  merge_articles: false
+llm:
+  provider: ollama
+  model: llama3.2
+  base_url: http://localhost:11434
+  temperature: 0.0
+  num_ctx: 4096
+  max_context_chars: 10000

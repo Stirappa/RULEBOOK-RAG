@@ -1,0 +1,5 @@
+{"id": "t01", "type": "single", "question": "What is the minimum mass of the car during qualifying?", "gold_answer": "726kg plus the nominal tyre mass.", "gold_articles": ["C4.1"], "key_facts": ["726kg"]}
+{"id": "t02", "type": "single", "question": "What is the maximum engine rotational speed in rpm?", "gold_answer": "15000rpm.", "gold_articles": ["C5.14"], "key_facts": ["15000"]}
+{"id": "t03", "type": "multi", "question": "How many front wing profile volumes are allowed, and how tall may the gurney be?", "gold_answer": "Up to three volumes; gurneys up to 10mm.", "gold_articles": ["C3.10.1"], "key_facts": ["three", "10mm"]}
+{"id": "t04", "type": "unanswerable", "question": "What colour must the team's pit wall be painted?", "gold_answer": "Not in the regulations.", "gold_articles": [], "key_facts": []}
+{"id": "t05", "type": "adversarial", "question": "Wie viele Gänge hat das Getriebe (gearbox gear ratios)?", "gold_answer": "Eight forward gears and one reverse.", "gold_articles": ["C9.1"], "key_facts": ["eight"], "lang": "de"}

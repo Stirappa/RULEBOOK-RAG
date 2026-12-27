@@ -1,0 +1,12 @@
+{
+  "run_id": "retr-e5-bge-merge",
+  "git_commit": "unknown (git not available)",
+  "questions_file": "eval/questions.jsonl",
+  "n_questions": 60,
+  "llm": "none (retrieval only)",
+  "retrieval_only": true,
+  "started": "2026-12-10T11:29:25.009036+00:00",
+  "wall_time_s": 729.9,
+  "python": "3.12.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

@@ -1,0 +1,36 @@
+# Default experiment configuration. Every evaluation run copies this file to results/<run_id>/.
+seed: 42
+corpus_config: configs/corpus.yaml
+chunks_path: data/processed/chunks.jsonl
+index_dir: data/index
+
+chunking:
+  max_chars: 1800
+  detect_tables: true
+
+embedding:
+  model: intfloat/multilingual-e5-small   # "hashing" = no-download test embedder
+  device: cpu
+
+# Best measured v2 in the ablation table (docs/TECHNICAL.md). The first reranker tried,
+# BAAI/bge-reranker-base, scored lower on the adversarial (German / slang) questions.
+reranker:
+  model: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1   # multilingual; "overlap"/"none" for tests
+  device: cpu
+
+retrieval:
+  top_k: 5            # chunks passed to the LLM (both v1 and v2)
+  candidates_k: 20    # v2: candidates taken from BM25 and from dense search each
+  rerank_top_n: 20    # v2: fused candidates scored by the cross-encoder
+  rrf_k: 60           # v2: reciprocal rank fusion constant
+  rerank_weight: 0.5  # v2: 1.0 = cross-encoder order replaces fused order; <1 = blend the two
+  merge_articles: true   # both: one slot per article, merging chunks of the same article
+
+# Small models on purpose: everything runs locally on a laptop CPU (no GPU, 8 GB RAM), for free.
+llm:
+  provider: ollama    # "fake" = deterministic test model
+  model: llama3.2     # 3B; set qwen2.5:3b or gemma3:4b after `ollama pull`
+  base_url: http://localhost:11434   # overridden by the OLLAMA_BASE_URL env var
+  temperature: 0.0
+  num_ctx: 4096       # context window in tokens; smaller = less memory
+  max_context_chars: 10000  # excerpt budget (~2.9k tokens) so prompts never overflow num_ctx

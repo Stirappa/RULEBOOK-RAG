@@ -1,0 +1,12 @@
+{
+  "run_id": "timing-ctx8192",
+  "git_commit": "unknown (git not available)",
+  "questions_file": "eval/questions.jsonl",
+  "n_questions": 5,
+  "llm": "ollama:llama3.2",
+  "retrieval_only": false,
+  "started": "2026-12-10T12:13:41.771797+00:00",
+  "wall_time_s": 176.1,
+  "python": "3.12.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

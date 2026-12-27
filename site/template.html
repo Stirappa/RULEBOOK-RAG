@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rulebook RAG</title>
+<meta name="description" content="Ask the 254-page 2026 Formula 1 technical rulebook a question and get the exact rule. An unofficial, evaluated question-answering project.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23b98aff'/%3E%3Cpath d='M9 6h11l4 4v16H9z' fill='%23f3f0e4'/%3E%3Cpath d='M12 14h9M12 18h9M12 22h5' stroke='%2317181c' stroke-width='2'/%3E%3C/svg%3E">
+{{OG_IMAGE}}
+<meta property="og:title" content="Rulebook RAG">
+<meta property="og:description" content="Ask the 254-page rulebook. Get the exact rule.">
+<style>
+{{FONTS}}
+:root{color-scheme:dark;--bg:#17181c;--panel:#22242b;--line:#3a3d47;--ink:#f2f1ec;--mute:#b1b3bc;--hot:#b98aff;--paper:#f3f0e4;--type:#1a1a1c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,68px)}h2{font-size:clamp(32px,3.8vw,46px);max-width:22em}h3{font-size:24px}
+p{margin:0}a{color:inherit}code,.time,figcaption,.bar b{font-family:"JetBrains Mono",Consolas,monospace}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.band>*{max-width:1200px;margin-inline:auto}
+.band>.lead{padding-right:max(0px,calc(100% - 62ch))}.lead{color:var(--mute);margin-top:14px}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav b{font:600 22px "Barlow Condensed",sans-serif;margin-right:auto}nav a{padding:10px 0;text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+.hero{padding-top:clamp(28px,4vw,52px)}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:32px}
+.by{color:var(--mute);margin-top:8px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.cta a{padding:11px 20px;border-radius:4px;border:1px solid var(--line);text-decoration:none;font-weight:600}
+.cta a:first-child{background:var(--hot);border-color:var(--hot);color:var(--type)}
+.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--panel);border-radius:8px;overflow:hidden}
+[role=tablist]{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+[role=tab]{all:unset;box-sizing:border-box;flex:1;display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:56px;padding:10px 18px;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.3;color:var(--mute)}
+[role=tab]:last-child{border:0}[role=tab] code{font-size:14px;flex:none}
+[role=tab]:hover{color:var(--ink)}[role=tab][aria-selected=true]{background:var(--hot);color:var(--type);font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+[role=tabpanel]{padding:clamp(20px,3vw,36px)}[role=tabpanel][hidden]{display:none}
+.answer{font-size:clamp(20px,2vw,25px);line-height:1.35;font-weight:600}
+.rule{margin:22px 0;background:var(--paper);color:var(--type);border-radius:2px;padding:18px 22px 24px;box-shadow:0 14px 28px #0007}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:14px;padding-bottom:10px;border-bottom:1px solid #1a1a1c33}
+figcaption b{font-weight:500;background:#d9c2ff;padding:0 6px}blockquote{margin:14px 0 0;font-size:17px}
+.time{font-size:14px;color:var(--mute)}.note{margin-top:8px;color:var(--mute)}
+.band>.after{padding-right:max(0px,calc(100% - 90ch))}.after{font-size:15px;color:var(--mute);margin-top:14px}
+.no{background:var(--paper);color:var(--type)}.no .lead{color:#4d4d50}
+.no ul{list-style:none;padding:0;margin-top:32px;border-top:2px solid var(--type)}
+.no li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:4px 32px;padding:16px 0;border-bottom:1px solid #1a1a1c44;font-size:19px}
+q{quotes:none}
+.res{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+.res h3{margin-bottom:12px}
+.bar{display:grid;grid-template-columns:5em minmax(0,1fr) 3.4em;gap:12px;align-items:center;margin-top:6px}
+.bar i{display:block;height:14px;background:#ffffff12;border-radius:0 4px 4px 0}.bar u{display:block;height:100%;background:#8d909b;border-radius:0 4px 4px 0}
+.v2 u{background:var(--hot)}.bar b{font-weight:500;text-align:right}
+.fails{background:var(--panel)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px;margin-top:36px}
+.asked{color:var(--mute);margin:8px 0 16px}.wrong b{display:block;font-size:15px;color:var(--hot)}
+.how ol{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.how li{position:relative;border-top:3px solid var(--hot);padding-top:16px}
+.how li:not(:last-child)::after{content:"";position:absolute;right:-22px;top:-8px;border:7px solid transparent;border-left:9px solid var(--hot)}
+.how li p{color:var(--mute);margin-top:8px;font-size:16px}
+footer{border-top:1px solid var(--line);padding:32px max(5vw,16px);color:var(--mute);font-size:15px}
+footer>*{max-width:1200px;margin:0 auto 8px}
+@media(max-width:860px){.top,.demo,.two,.res{grid-template-columns:minmax(0,1fr)}[role=tablist]{border:0;border-bottom:1px solid var(--line)}
+.how ol{grid-template-columns:minmax(0,1fr);gap:24px}.how li:not(:last-child)::after{display:none}}
+@media(max-width:560px){.no li{grid-template-columns:minmax(0,1fr)}nav b{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><b>Rulebook RAG</b><a href="#results">Results</a><a href="#mistakes">Mistakes</a><a href="#how">How it works</a><a href="{{REPO}}">GitHub</a></nav>
+<main>
+<section class="band hero">
+  <div class="top">
+    <h1>Ask the <span style="white-space:nowrap">254-page</span> rulebook.<br>Get the exact rule.</h1>
+    <div><p>An unofficial assistant for the 2026 Formula 1 technical regulations. It names the article behind each answer and runs on a laptop, without a paid service.</p>
+    <p class="by">Student project by Yassine Guirat. Python, PyTorch, FastAPI, Docker.</p>
+    <p class="cta"><a href="{{REPO}}">View the code</a><a href="{{REPO}}/blob/main/docs/TECHNICAL.md">Technical report</a></p></div>
+  </div>
+  <div class="demo">
+    <div role="tablist" aria-label="Example questions" aria-orientation="vertical">
+{{TABS}}
+    </div>
+    <div>
+{{PANELS}}
+    </div>
+  </div>
+  <p class="after">Recorded answers from the 60-question evaluation run, unedited. The number beside each question is the article that answers it.</p>
+</section>
+
+<section class="band no">
+  <h2>When the rulebook has no answer, it should say so</h2>
+  <p class="lead">Points, champions and licences are not in the technical regulations. The model is told to refuse instead of guessing.</p>
+  <ul>
+{{REFUSALS}}
+  </ul>
+</section>
+
+<section class="band" id="results">
+  <h2>{{RESULTS_TITLE}}</h2>
+  <p class="lead">{{RESULTS_TEXT}}</p>
+  <ul class="res">
+{{RESULTS}}
+  </ul>
+  <p class="after">{{N_QUESTIONS}} questions, run <code>{{RUN_ID}}</code>, scored automatically. Median time per answer: {{SECONDS_V1}} s simple, {{SECONDS_V2}} s improved. A difference of one or two questions is noise. {{RUN_NOTE}}</p>
+</section>
+
+<section class="band fails" id="mistakes">
+  <h2>Two mistakes it made, and why</h2>
+  <div class="two">
+{{FAILURES}}
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <h2>From PDF to checked answer</h2>
+  <ol>
+    <li><h3>Split by article</h3><p>The PDF becomes about 900 pieces. Each keeps its article number and page.</p></li>
+    <li><h3>Search two ways</h3><p>By meaning, so “weight” finds “mass”, and by exact keyword.</p></li>
+    <li><h3>Reorder</h3><p>A second model reads the best 20 pieces against the question and helps pick five articles.</p></li>
+    <li><h3>Answer</h3><p>A small local language model may use only those five articles, and must cite them.</p></li>
+    <li><h3>Check</h3><p>Was every cited rule really read? Is every number in the source text?</p></li>
+  </ol>
+</section>
+</main>
+<footer>
+  <p>Built by Yassine Guirat with Python, PyTorch, FastAPI and Ollama. <a href="{{REPO}}">Code on GitHub</a>, MIT licence.</p>
+  <p>This website is unofficial and is not associated in any way with the Formula 1 companies or the FIA. Rule extracts are quoted from the FIA 2026 F1 Regulations, Section C, Issue 21, © Fédération Internationale de l'Automobile.</p>
+</footer>
+<script>
+{
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const show = (tab, focus) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', e => {
+      const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (step) { e.preventDefault(); show(tabs[(i + step + tabs.length) % tabs.length], true); }
+    });
+  });
+  show(tabs[0]);
+}
+</script>
+</body>
+</html>

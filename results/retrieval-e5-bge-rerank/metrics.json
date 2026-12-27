@@ -1,0 +1,26 @@
+{
+  "v1": {
+    "n_questions": 60,
+    "n_answerable": 50,
+    "n_unanswerable": 10,
+    "recall@5": 0.95,
+    "hit@5": 0.98,
+    "mrr@10": 0.944,
+    "retrieval_ms_p50": 20.8,
+    "recall@5_single": 1.0,
+    "recall@5_multi": 0.9,
+    "recall@5_adversarial": 0.8
+  },
+  "v2": {
+    "n_questions": 60,
+    "n_answerable": 50,
+    "n_unanswerable": 10,
+    "recall@5": 0.94,
+    "hit@5": 0.96,
+    "mrr@10": 0.932,
+    "retrieval_ms_p50": 7941.3,
+    "recall@5_single": 1.0,
+    "recall@5_multi": 0.933,
+    "recall@5_adversarial": 0.6
+  }
+}

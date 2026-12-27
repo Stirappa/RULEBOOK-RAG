@@ -1,0 +1,24 @@
+# Frozen corpus definition. The PDFs are public FIA documents and are NOT committed:
+# `python scripts/download_data.py` fetches them into data/raw/ and checks the SHA256.
+#
+# Checked against https://www.fia.com/regulation/category/110 on 2026-12-10:
+# Section C Issue 21 (2026-10-19) is the newest 2026 technical issue, so the corpus is
+# frozen on it.
+frozen_on: "2026-12-10"
+documents:
+  - id: C
+    title: "FIA 2026 F1 Regulations - Section C [Technical]"
+    issue: 21
+    date: "2026-10-19"
+    url: "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_21_-_2026-10-19.pdf"
+    filename: "section_c_technical_iss21.pdf"
+    sha256: "698d14b6c3b340c3a2890096c5ae1e276d90f07f92e3558d625b41ff6dbef2ff"  # filled in by `scripts/download_data.py --pin` after the first download
+    enabled: true
+  - id: B
+    title: "FIA 2026 F1 Regulations - Section B [Sporting]"
+    issue: 9
+    date: "2026-10-01"
+    url: "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_09_-_2026-10-01.pdf"
+    filename: "section_b_sporting_iss09.pdf"
+    sha256: "5e156f50f1ca529d43551f52e82f5f2872bdfbe088e96fab39b861f6b0704b85"
+    enabled: false  # optional second corpus for cross-section questions

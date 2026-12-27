@@ -1,0 +1,21 @@
+{
+  "v1": {
+    "n_questions": 5,
+    "n_answerable": 5,
+    "n_unanswerable": 0,
+    "recall@5": 1.0,
+    "hit@5": 1.0,
+    "mrr@10": 1.0,
+    "retrieval_ms_p50": 86.0,
+    "recall@5_single": 1.0,
+    "key_fact_match": 1.0,
+    "citation_precision": 1.0,
+    "answers_with_citation": 1.0,
+    "unsupported_citation_rate": 0.0,
+    "refusals_correct": "0/0",
+    "refusal_accuracy": null,
+    "false_refusal_rate": 0.0,
+    "ungrounded_number_rate": 0.0,
+    "latency_ms_p50": 24681.3
+  }
+}

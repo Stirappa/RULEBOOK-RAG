@@ -1,0 +1,29 @@
+# CI / smoke-test configuration: no PDF, no model downloads, no LLM server.
+seed: 42
+corpus_config: configs/corpus.yaml
+chunks_path: tests/fixtures/chunks_small.jsonl
+index_dir: data/index-ci
+
+chunking:
+  max_chars: 1800
+  detect_tables: true
+
+embedding:
+  model: hashing
+
+reranker:
+  model: overlap
+
+retrieval:
+  top_k: 5
+  candidates_k: 20
+  rerank_top_n: 20
+  rrf_k: 60
+
+llm:
+  provider: fake
+  model: fake-llm
+  base_url: http://localhost:11434
+  temperature: 0.0
+  num_ctx: 4096
+  max_context_chars: 10000

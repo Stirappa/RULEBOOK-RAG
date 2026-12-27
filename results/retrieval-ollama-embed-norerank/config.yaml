@@ -1,0 +1,22 @@
+seed: 42
+corpus_config: configs/corpus.yaml
+chunks_path: data/processed/chunks.jsonl
+index_dir: data/index
+chunking:
+  max_chars: 1800
+  detect_tables: true
+embedding:
+  model: ollama:nomic-embed-text
+reranker:
+  model: none
+retrieval:
+  top_k: 5
+  candidates_k: 20
+  rerank_top_n: 20
+  rrf_k: 60
+llm:
+  provider: ollama
+  model: llama3.2
+  base_url: http://localhost:11434
+  temperature: 0.0
+  num_ctx: 8192

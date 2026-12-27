@@ -1,0 +1,37 @@
+# FIA documents, text extracted from them and models are fetched by scripts, never committed
+data/
+models/
+*.pdf
+*.ckpt
+*.pt
+*.safetensors
+
+# secrets
+.env
+
+# environments / tooling
+.venv/
+*-env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.claude/
+CLAUDE.md
+*.zip
+
+# evaluation runs: only the runs quoted in the README, the technical report or the website.
+# Add a line here for each new run you want to publish.
+results/*
+!results/full-default-v2/
+!results/retrieval-ollama-embed-norerank/
+!results/retrieval-e5-bge-rerank/
+!results/retr-e5-bge-merge/
+!results/retr-e5-mminilm-merge/
+!results/retr-e5-mminilm-merge-blend05/
+!results/timing-ctx4096/
+!results/timing-ctx8192/
+results/*/partial.jsonl
+results/*/results.md

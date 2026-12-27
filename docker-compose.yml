@@ -1,0 +1,58 @@
+# docker compose up  ->  UI on http://localhost:7860, API on http://localhost:8000/docs
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      retries: 30
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["sh", "-c", "ollama pull ${F1RAG_LLM:-llama3.2}"]
+    volumes:
+      - ollama:/root/.ollama
+
+  api:
+    build: .
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      F1RAG_CONFIG: configs/default.yaml
+      F1RAG_LLM: ${F1RAG_LLM:-llama3.2}   # same model as ollama-pull
+    volumes:
+      - data:/app/data
+      - hf-cache:/cache/huggingface
+    ports:
+      - "127.0.0.1:8000:8000"   # localhost only: the API has no authentication
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      retries: 40
+      start_period: 120s
+
+  ui:
+    build: .
+    command: ["python", "-m", "f1rag.ui"]
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      F1RAG_API_URL: http://api:8000
+      GRADIO_SERVER_NAME: 0.0.0.0
+    ports:
+      - "127.0.0.1:7860:7860"
+
+volumes:
+  ollama:
+  data:
+  hf-cache:
