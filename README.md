@@ -5,10 +5,9 @@ answer with the exact rule behind it, or "This is not in the regulations."**
 
 It runs on an ordinary laptop, with no GPU and no paid API. Unofficial student project.
 
-![The project website: a question, the answer and the rule it cites](docs/preview.png)
+**[Open the website](https://stirappa.github.io/RULEBOOK-RAG/)**
 
-<!-- After GitHub Pages is on, add the link here:
-**[Open the website](https://stirappa.github.io/RULEBOOK-RAG/)** -->
+[![The project website: a question, the answer and the rule it cites](docs/preview.png)](https://stirappa.github.io/RULEBOOK-RAG/)
 
 ## What it does
 
@@ -49,7 +48,7 @@ putting the steering wheel back, so the automatic number check did not notice.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Rulebook PDF"] --> B["Split by article<br/>C4.1, C5.1.3, ..."]
     B --> C{"Find the 5 most<br/>relevant articles"}
     C -->|simple, v1| D["Search by meaning"]
